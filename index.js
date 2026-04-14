@@ -18,10 +18,12 @@ const server = http.createServer((req, res) => {
 
     fs.readFile(filePath, (err, data) => {
         if (err) {
-            console.error(err);
+            res.writeHead(500, { 'Content-Type': 'text/html; charset=utf-8' });
+            res.end("An error ocurred in the server", "utf-8");
             return;
         } else {
-            res.writeHead(200, { 'Content-Type': 'text/html' });
+            const statusCode = fileName === "404" ? 404 : 200;
+            res.writeHead(statusCode, { 'Content-Type': 'text/html; charset=utf-8' });
             res.end(data, "utf-8");
         }
     })
